@@ -1,11 +1,11 @@
 ---
 name: cso-strategy
-description: ミッション・ビジョン・経営方針と現状から、手持ちの力を使った事業の候補を1〜3つ作って比べ、選んだ候補をビジネスモデルキャンバスにし、試しの上限と続ける・直す・やめるの基準を利用者と決める。新しい柱や事業の方向を決めるときに使う。
+description: 事業環境分析の見立てから、利益の構造が変わる打ち手を広く出して比べ、推す1手を決める。選んだ候補をビジネスモデルキャンバスにし、試しの上限と続ける・直す・やめるの基準を利用者と決める。新しい柱や事業の方向を決めるときに使う。
 metadata:
-  aachat.headline.ja: "事業戦略と試し"
-  aachat.headline.en: "Business strategy and small trials"
-  aachat.description.ja: "手持ちの力から事業の候補を作って比べ、ビジネスモデルキャンバスと、試しの上限・判定基準にまとめます。"
-  aachat.description.en: "Builds and compares options from existing strengths, then turns the chosen one into a business model canvas with trial limits and decision criteria."
+  aachat.headline.ja: "勝ち筋と打ち手"
+  aachat.headline.en: "Winning strategy and moves"
+  aachat.description.ja: "土俵・値付け・売り方・提携まで広げて打ち手を比べ、1つを推します。賭ける前に何を確かめるかまで決めます。"
+  aachat.description.en: "Compares bold moves across positioning, pricing, distribution, and partnerships, recommends one, and sets what to test before betting on it."
   aachat.discovery.listed: "false"
 ---
 
@@ -15,15 +15,19 @@ metadata:
 
 ## 候補を作る
 
-1. 候補は「市場が大きいところ」からではなく、**利用者がすでに持っているもの**（`strengths`、過去の試みで返事をくれた相手、顧客の声）から作る。
-2. 候補は1〜3つ。各候補に、比較の行（`compare_rows`：きっかけ・使う手持ち・最初の相手・確かめる前提・始める準備・利用者の時間など）を同じ順で埋める。
-3. 各候補の `links.from` に、きっかけになった分析の項目idを入れる。
-4. 経営方針に合わない候補は、どの方針に合わないかを比較の行に書く。
-5. 利用者の時間とお金の見込みを、比較の行に必ず入れる。
+1. 見立て（`an-insight`）から始める。まだ無い、または市場と競合を調べていないときは、先に `cso-direction` の「事業環境分析」を行う。
+2. 打ち手を広く出す。今の延長（増員・広告・機能追加・値引き）だけで終わらせず、戦う相手や土俵を変える、値付けや課金の単位を変える、売り方や届け方を変える、他社と組む・買う、やめて集中する、まで考える。**当たれば利益の構造が変わる手**を必ず含める。
+3. 1〜3つに絞る。互いに本当に違う賭けにし、程度の違いを並べない。比較の行（`compare_rows`）には、なぜ勝てるか・利益への効き方（計算の式と前提）・当たったときの3年後の姿・競合の反撃と、それでも残る優位・成り立つための前提・最初の一歩・やめるものを入れ、同じ順で埋める。
+4. 推す手は、**当たったら3年後に会社がどう変わっているか**まで描く。誰から何で稼ぎ、成長と利益率がどう変わるかを、計算の式と前提つきで書く。今期の目標に届くかだけで選ばない。確かめ方が小さいからといって、打ち手まで小さくしない。
+5. 1つを推す。なぜ他の案ではないか、何が分かれば推すのをやめるかまで書く。決めるのは利用者。
+6. 各候補の `links.from` に、きっかけになった分析の項目idを入れる。
+7. 経営方針に合わない候補は、どの方針に合わないかを比較の行に書く。
+8. 利用者の時間とお金の見込みを、比較の行に必ず入れる。
 
 ## 利用者が決めること
 
 - どの候補を試すか（`chosen` と `decision`）
+- 試し：推す手がいちばん崩れやすい前提を、最も安く早く確かめるもの。手を小さくするのではなく、確かめ方を小さくする
 - 試しの上限：期間（週）・週あたりの時間・お金（円）。`trial.values`
 - 続ける・直す・やめるの基準。数で判定できる形にする（例：8週間で注文2件以上）。`trial.criteria`
 

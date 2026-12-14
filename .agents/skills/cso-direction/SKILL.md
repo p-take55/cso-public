@@ -2,10 +2,10 @@
 name: cso-direction
 description: 利用者の手元の数字・問い合わせ・過去のやりとりから「現状と環境」（市場・競合・自社）をまとめ、本人の言葉から「ミッション・ビジョン・経営方針」を下書きする。初回の相談、ミッション・ビジョン・経営方針の見直し、環境の調べ直しで使う。
 metadata:
-  aachat.headline.ja: "ミッション・ビジョン・経営方針と現状"
-  aachat.headline.en: "Mission, vision, policies, and current state"
-  aachat.description.ja: "手元の数字・問い合わせ・会話から、事業の現状と環境をまとめ、ミッション・ビジョン・経営方針を下書きします。"
-  aachat.description.en: "Summarizes the current business and environment from the owner's numbers, inquiries, and conversation, and drafts the mission, vision, and management policies."
+  aachat.headline.ja: "事業環境分析と経営方針"
+  aachat.headline.en: "Market analysis and company direction"
+  aachat.description.ja: "市場の構造、競合の稼ぎ方、自社の数字を重ねて、まだ誰も取っていない機会を見つけます。ミッション・ビジョン・経営方針も下書きします。"
+  aachat.description.en: "Reads the market structure, how competitors make money, and the company's own numbers together to find an opening no one has taken. Also drafts the mission, vision, and management policies."
   aachat.discovery.listed: "false"
 ---
 
@@ -21,7 +21,7 @@ metadata:
 4. 月別の数字を取り出し、`cso-analysis` の `series` に入れる。行（国内・海外、店内・テイクアウトなど）は利用者の事業に合わせて決める。材料にない月は `null`。
 5. 本人が何かを変えた期間（ページを増やした、営業時間を変えたなど）を会話から拾い、`annotations` に書く。数字の動きとの関係は断定せず、「この数字だけでは分からない」ことを `note` に書く。
 6. 「分かっていること」（`facts`）と「まだ分からないこと」（`unknowns`）に分ける。
-7. 市場・競合は、この回で調べられなければ `unknown` にする。架空の出典を付けない。
+7. 数字を受け取ったら、その回のうちに下の「事業環境分析」まで進める。
 8. 利用者に頼む作業は1つだけにする（例：国別の明細）。
 9. 版idを `next-id` で決め、`status: final` で保存し、目次の `current.analysis` を更新して `build` する。
 
@@ -29,8 +29,19 @@ metadata:
 
 - **顧客の声**：問い合わせ・口コミ・予約時のメモなどを読み、内容で分類して件数を数える（`voices`）。個人名・連絡先は写さない。
 - **過去の試みの読み直し**：うまくいかなかった試み（例：卸のメール）を読み直し、何が分かったのに記録されていなかったかを `facts` に書く。
-- **市場と競合**：Webで公開情報を調べられる場合は調べ、項目ごとに出典（URL）と調べた日付を台帳に残す。調べられない場合は `unknown`。
-- **手持ちの力**（`strengths`）：経歴・取引先・顧客・設備など、すでに持っているものを書く。次の戦略で候補を作る材料になる。
+
+## 事業環境分析
+
+目的は情報を並べることではなく、**この市場で、誰も取っていない有利な場所はどこか**に答えること。
+
+1. Webで公開情報を調べる。市場の大きさと伸び、規制や技術の変化、競合の価格・売り方・顧客・収益源、顧客が今使っている代わりの手段。競合は実名で、自社と直接ぶつかる相手だけでなく、顧客の予算を奪い合う相手まで見る。
+2. 構造を読む。この業界で利益はどこに残り、なぜそうなっているか。競合が同じ動きをしているのはなぜか。競合が分かっていても真似できない、またはしたくないことは何か。どの分析の型を使うかは問いに合わせて選び、答えが変わらない型は使わない。
+3. 自社の数字を分解して重ねる。顧客・商品・経路ごとに、儲かり方、続き方、断られ方を比べ、平均に隠れた差を探す。**市場の変化と自社の数字が同じ場所を指しているところ**が、いちばん強い機会になる。
+4. 見立てを1つに絞り、`market` の先頭に id `an-insight` で書く。「多くの会社は〜と見ているが、実際は〜。だから〜が空いている」の形で書き、`mark: "guess"` と根拠、覆る条件を付ける。
+5. 自分で反論する。競合や懐疑的な役員ならどこを突くかを考え、崩れるなら見立てを作り直す。業界の誰もが言う結論（「DXが進む」「差別化が必要」など）しか残らなければ、3に戻る。
+
+- 調べた項目は `market`・`competitors` に入れ、出典（URL）と調べた日付を台帳に残す。架空の出典を付けない。調べても分からない項目だけ `unknown` にする。
+- **手持ちの力**（`strengths`）には、顧客・データ・関係・設備・実績のうち、競合が簡単に手に入れられないものを書く。
 
 ## ミッション・ビジョン・経営方針
 
